@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+}
+
+/* Ocean Day - Elegant Glassmorphic Aqua */
+:root {
+  --radius: 1rem;
+  --background: oklch(0.97 0.02 215);       /* Pale aqua slate */
+  --foreground: oklch(0.18 0.08 225);       /* Deep cyan-black */
+  --muted-foreground: oklch(0.48 0.06 220);
+  --card: oklch(1 0 0 / 70%);
+  --card-foreground: var(--foreground);
+  --border: oklch(0.88 0.04 215);
+  --accent: oklch(0.55 0.15 210);           /* Bright aqua cyan */
+  --accent-foreground: oklch(1 0 0);
+  --accent-soft: oklch(0.92 0.04 210 / 60%);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-foreground);
+  --ring: var(--accent);
+}
+
+/* Ocean Night - Deep Futuristic Bioluminescent Abyssal Space */
+.dark {
+  --radius: 1.25rem;
+  --background: oklch(0.08 0.04 240);       /* Extremely dark abyssal black-blue */
+  --foreground: oklch(0.96 0.02 210);       /* Glacial ice white */
+  --muted-foreground: oklch(0.68 0.05 215);  /* Muted sea-foam blue */
+  --card: oklch(0.12 0.05 240 / 60%);       /* Translucent submarine control deck */
+  --card-foreground: var(--foreground);
+  --border: oklch(0.3 0.1 220 / 30%);       /* Glowing bioluminescent outline */
+  --accent: oklch(0.84 0.16 200);           /* High-tech bioluminescent neon-cyan */
+  --accent-foreground: oklch(0.06 0.04 240);
+  --accent-soft: oklch(0.84 0.16 200 / 12%);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-foreground);
+  --ring: var(--accent);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    transition: background-color 600ms ease, color 600ms ease;
+    font-feature-settings: "ss01", "cv11";
+    position: relative;
+    overflow-x: hidden;
+  }
+}
+
+/* --- Futuristic Cyber Sonar Background Grid --- */
+.cyber-sonar-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 4%, transparent) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at 50% 50%, black 60%, transparent 100%);
+  z-index: 0;
+}
+
+/* --- Bioluminescent Orb Animations --- */
+@keyframes bubble-drift {
+  0% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.15; }
+  33% { transform: translateY(-40px) translateX(20px) scale(1.1); opacity: 0.35; }
+  66% { transform: translateY(-80px) translateX(-20px) scale(0.9); opacity: 0.2; }
+  100% { transform: translateY(-120px) translateX(0px) scale(1); opacity: 0; }
+}
+
+.floating-bio-bubble {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(16px);
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  pointer-events: none;
+  animation: bubble-drift 10s infinite linear;
+}
+
+/* --- Spinning Cyber Radar/Sonar Rings --- */
+@keyframes spin-radar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-radar-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.cyber-radar-ring-outer {
+  position: absolute;
+  inset: -15px;
+  border: 1px dashed color-mix(in oklab, var(--accent) 30%, transparent);
+  border-radius: 50%;
+  animation: spin-radar 20s infinite linear;
+  pointer-events: none;
+}
+
+.cyber-radar-ring-inner {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid color-mix(in oklab, var(--accent) 15%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin-radar-reverse 10s infinite linear;
+  pointer-events: none;
+}
+
+/* --- Custom Futuristic Floating CSS --- */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.float-slow {
+  animation: float 7s ease-in-out infinite;
+}
+
+/* --- Bioluminescent Glowing breathing shadow effects --- */
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 15%, transparent),
+                0 0 15px -3px color-mix(in oklab, var(--accent) 5%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent),
+                0 0 30px 2px color-mix(in oklab, var(--accent) 25%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 15%, transparent),
+                0 0 15px -3px color-mix(in oklab, var(--accent) 5%, transparent);
+  }
+}
+
+.glow-breathing {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+/* --- Interactive Glassmorphic Cyber Deck Card --- */
+.interactive-glass-card {
+  position: relative;
+  transition: all 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  backdrop-filter: blur(28px);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* Neon gliding laser wave on card hover */
+.interactive-glass-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    color-mix(in oklab, var(--accent) 30%, transparent) 50%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.interactive-glass-card:hover::after {
+  left: 200%;
+  transition: left 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.interactive-glass-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+  box-shadow: 
+    0 0 0 1px color-mix(in oklab, var(--accent) 20%, transparent),
+    0 20px 50px -15px color-mix(in oklab, var(--accent) 30%, transparent);
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+}
+
+/* --- Timeline Pulse Dot --- */
+@keyframes dot-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 oklch(from var(--accent) l c h / 0.6); }
+  70% { transform: scale(1.15); box-shadow: 0 0 0 8px oklch(from var(--accent) l c h / 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 oklch(from var(--accent) l c h / 0); }
+}
+
+.timeline-pulse-dot {
+  animation: dot-pulse 2s infinite;
+}
+
+/* --- Scroll Reveal Entrance Animations --- */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(35px) scale(0.98);
+  transition: 
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), 
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* --- Premium Thin Glowing Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--accent) 30%, transparent);
+  border-radius: 9999px;
+  border: 1px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* --- Skill card micro scale and interactive glow --- */
+.skill-card {
+  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skill-card:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+/* --- Submarine capsule navigation --- */
+.capsule-nav-active {
+  background: var(--accent);
+  color: var(--accent-foreground) !important;
+  box-shadow: 
+    0 0 10px 0px color-mix(in oklab, var(--accent) 50%, transparent),
+    0 0 20px -2px color-mix(in oklab, var(--accent) 30%, transparent);
+}
